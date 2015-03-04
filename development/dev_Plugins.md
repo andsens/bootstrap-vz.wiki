@@ -21,6 +21,19 @@ SSH authorized keys will be adjust to match the username specified.
 * `username`: The username of the account to create.
   *`required`*
 
+## Ansible ##
+
+This plugin runs the supplied ansible playbook in the chrooted environment similar to the puppet plugin.
+
+### Setting ###
+  * `playbook`: the path to the playbook on the host OS. ex) `"/opt/playbooks/webserver.yml"`
+    * required
+  * `hosts`: If you have your playbook broken up into different plays, specify the hostnames of the plays you want to run on the resulting image. ex) `['webserver']`
+  * `extra_vars`: You can supply extra vars to the playbook here with the same syntax. ex) `'foo=bar'` [Warning - There appears to be an issue with extra_vars and chroot connections with certain versions of ansible]
+  * `tags`: Limit what runs on the playbook by providing the tags for tasks you'd like to run as a comma separated string. ex) `'install,configure'`
+  * `skip_tags`: Same as `tags`, but excludes those tasks.
+  * `opt_flags`: While not recommended, you can supply any other flags to the ansible playbook as an array of strings.  ex) `['-vvvv']`
+
 
 ## APT Proxy
 
