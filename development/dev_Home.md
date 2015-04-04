@@ -25,7 +25,7 @@ user@host:~$ sudo -i # become root
 root@host:~# git clone https://github.com/andsens/bootstrap-vz.git # Clone the repo
 root@host:~# apt-get install qemu-utils debootstrap python-pip # Install dependencies from aptitude
 root@host:~# pip install termcolor jsonschema fysom docopt pyyaml # Install python dependencies
-root@host:~# bootstrap-vz/bootstrap-vz manifests/virtualbox-vagrant.manifest.json
+root@host:~# bootstrap-vz/bootstrap-vz bootstrap-vz/manifests/virtualbox-vagrant.manifest.yml
 ```
 If you want to use the [minimize_size](dev_Plugins#minimize_size) plugin,
 you will have to install the `zerofree` package and
@@ -38,7 +38,7 @@ user@host:~$ sudo -i # become root
 root@host:~# git clone https://github.com/andsens/bootstrap-vz.git # Clone the repo
 root@host:~# apt-get install debootstrap python-pip # Install dependencies from aptitude
 root@host:~# pip install termcolor jsonschema fysom docopt pyyaml boto # Install python dependencies
-root@host:~# bootstrap-vz/bootstrap-vz manifests/ec2-ebs-debian-official-amd64-pvm.manifest.json
+root@host:~# bootstrap-vz/bootstrap-vz bootstrap-vz/manifests/ec2-ebs-debian-official-amd64-pvm.manifest.yml
 ```
 To bootstrap S3 backed AMIs, the `euca2ools` package is the only additional package required.
 
