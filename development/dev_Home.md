@@ -40,7 +40,13 @@ root@host:~# apt-get install debootstrap python-pip # Install dependencies from 
 root@host:~# pip install termcolor jsonschema fysom docopt pyyaml boto # Install python dependencies
 root@host:~# bootstrap-vz/bootstrap-vz bootstrap-vz/manifests/ec2-ebs-debian-official-amd64-pvm.manifest.yml
 ```
-To bootstrap S3 backed AMIs, the `euca2ools` package is the only additional package required.
+To bootstrap S3 backed AMIs, bootstrap-vz will also need the `euca2ools` package.
+However, version 3.2.0 is required meaning you must however install it directly
+from the eucalyptus repository like this:
+```sh
+apt-get install --no-install-recommends python-dev libxml2-dev libxslt-dev gcc
+pip install git+git://github.com/eucalyptus/euca2ools.git@v3.2.0
+```
 
 ## Cleanup
 bootstrap-vz tries very hard to clean up after itself both if a run was successful but also if it failed.
