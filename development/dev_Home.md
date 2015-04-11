@@ -62,11 +62,13 @@ and attach both the error message and your manifest (preferably as a gist or sim
 bootstrap-vz has a number of dependencies depending on the target platform and
 [the selected plugins](dev_Plugins).
 At a bare minimum the following python libraries are needed:
+
 * [termcolor](https://pypi.python.org/pypi/termcolor)
 * [fysom](https://pypi.python.org/pypi/fysom)
 * [jsonschema](https://pypi.python.org/pypi/jsonschema)
 * [docopt](https://pypi.python.org/pypi/docopt)
 * [pyyaml](https://pypi.python.org/pypi/pyyaml)
+
 To bootstrap Debian itself [debootstrap](https://packages.debian.org/wheezy/debootstrap)
 is needed as well.  
 Any other requirements are dependent upon the manifest configuration and are detailed in the corresponding
